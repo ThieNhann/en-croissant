@@ -208,6 +208,11 @@ export const eraseDrawablesOnClickAtom = atomWithStorage<boolean>(
     false,
 );
 export const autoPromoteAtom = atomWithStorage<boolean>("auto-promote", true);
+export const gameOverReportModeAtom = atomWithStorage<"Time" | "Depth">(
+    "game-over-report-mode",
+    "Time",
+);
+export const gameOverReportValueAtom = atomWithStorage<number>("game-over-report-value", 50);
 export const autoSaveAtom = atomWithStorage<boolean>("auto-save", true);
 export const previewBoardOnHoverAtom = atomWithStorage<boolean>("preview-board-on-hover", true);
 export const flipBoardAfterMoveAtom = atomWithStorage<boolean>("flip-board-after-move", true);

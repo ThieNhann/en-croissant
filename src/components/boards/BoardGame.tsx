@@ -67,6 +67,7 @@ import { TreeStateContext } from "../common/TreeStateContext";
 import Board from "./Board";
 import BoardControls from "./BoardControls";
 import EditingCard from "./EditingCard";
+import { GameOverReport } from "./GameOverReport";
 import { OpponentForm, type OpponentSettings } from "./OpponentForm";
 
 function gameResultToOutcome(result: GameResult): Outcome {
@@ -744,8 +745,11 @@ function BoardGame() {
               )}
               {(gameState === "playing" || gameState === "gameOver") && (
                 <Stack h="100%">
-                  <Box flex={1}>
-                    <GameInfo headers={headers} />
+                  <Box flex={1} style={{ minHeight: 0, overflowY: "auto" }}>
+                    <Stack gap="sm">
+                      <GameInfo headers={headers} />
+                      {gameState === "gameOver" && <GameOverReport />}
+                    </Stack>
                   </Box>
                   <Group grow>
                     {gameState === "playing" && (

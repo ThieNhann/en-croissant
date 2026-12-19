@@ -2,7 +2,9 @@ import {
   ActionIcon,
   Card,
   Group,
+  NumberInput,
   ScrollArea,
+  SegmentedControl,
   Select,
   Stack,
   Switch,
@@ -33,6 +35,7 @@ import { RESET } from "jotai/utils";
 import posthog from "posthog-js";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { gameOverReportModeAtom, gameOverReportValueAtom } from "@/state/atoms";
 import {
   autoPromoteAtom,
   autoSaveAtom,
@@ -918,6 +921,7 @@ export default function Page() {
                     {t("Settings.Board.Desc")}
                   </Text>
                   {renderCategorySettings("board")}
+                  <GameOverReportSetting />
                 </Tabs.Panel>
 
                 <Tabs.Panel value="inputs">
@@ -1038,5 +1042,49 @@ export default function Page() {
         </Tabs>
       )}
     </Stack>
+  );
+}
+
+function GameOverReportSetting() {
+  const [mode, setMode] = useAtom(gameOverReportModeAtom);
+  const [value, setValue] = useAtom(gameOverReportValueAtom);
+
+  return (
+    <Group justify="space-between" wrap="nowrap" gap="xl" className={classes.item}>
+      <div>
+        <Text>Game-over report speed</Text>
+        <Text size="xs" c="dimmed">
+          Analysis limit used for the automatic post-game move quality table (default: 50ms/move).
+        </Text>
+      </div>
+      <Group gap="xs" wrap="nowrap">
+        <SegmentedControl
+          size="xs"
+          value={mode}
+          onChange={(val) => {
+            const next = val as "Time" | "Depth";
+            setMode(next);
+            setValue(next === "Time" ? 50 : 10);
+          }}
+          data={[
+            { label: "Time (ms)", value: "Time" },
+            { label: "Depth", value: "Depth" },
+          ]}
+        />
+        <NumberInput
+          size="xs"
+          w={80}
+          min={mode === "Time" ? 10 : 1}
+          max={mode === "Time" ? 5000 : 30}
+          step={mode === "Time" ? 10 : 1}
+          value={value}
+          onChange={(val) => {
+            if (typeof val === "number" && Number.isFinite(val)) {
+              setValue(val);
+            }
+          }}
+        />
+      </Group>
+    </Group>
   );
 }
